@@ -1,0 +1,115 @@
+.utility-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 40px;
+  padding-inline: var(--container-padding);
+  background-color: var(--color-surface-dark);
+  color: #cbd5e1;
+  border-bottom: 1px solid var(--color-border-dark);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.utility-track-location {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.utility-track-contacts {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.utility-track-address,
+.utility-track-tax,
+.utility-track-schedule,
+.utility-track-email {
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.utility-track-address {
+  display: inline-flex;
+  font-style: normal;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.utility-track .lucide {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.utility-track-address .lucide {
+  color: var(--color-accent);
+}
+
+.utility-track-tax {
+  display: none;
+  color: #34d399;
+  font-weight: 500;
+  background-color: rgba(6, 78, 59, 0.55);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+.utility-track-tax::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #34d399;
+  flex-shrink: 0;
+}
+
+.utility-track-schedule {
+  display: inline-flex;
+  color: #cbd5e1;
+}
+
+.utility-track-schedule .lucide,
+.utility-track-email .lucide {
+  color: var(--color-text-muted);
+}
+
+.utility-track-email {
+  display: inline-flex;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.utility-track-email .lucide {
+  transition: color 0.2s ease;
+}
+
+.utility-track-email:hover,
+.utility-track-email:hover .lucide {
+  color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .utility-track {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .utility-track-contacts {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .utility-track-tax {
+    display: inline-flex;
+  }
+}
