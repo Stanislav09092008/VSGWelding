@@ -15,6 +15,7 @@
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/header_style.css">
+  <link rel="stylesheet" href="css/footer_style.css">
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="js/create_icons.js" defer></script>
@@ -30,13 +31,13 @@
           <i data-lucide="map-pin" class="text-[var(--color-accent)]"></i> м. Ромни, Сумська обл. • вул. Глинська, 20
         </address>
 
-        <p class="utility-track-feature">
+        <p class="badge">
           Власне виробництво
         </p>
       </div>
 
       <div class="utility-group utility-group-second flex items-center gap-6">
-        <p class="utility-track-feature">
+        <p class="badge">
           Працюємо з ПДВ
         </p>
 
@@ -77,13 +78,14 @@
           <img src="assets/icons/viber.svg" alt="">
         </a>
 
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank" rel="noopener noreferrer" class="header-icon-button hidden sm:flex"
-          aria-label="Написати на пошту" title="vitaliy.grishchenko.1985@ukr.net">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank"
+          rel="noopener noreferrer" class="header-icon-button hidden sm:flex" aria-label="Написати на пошту"
+          title="vitaliy.grishchenko.1985@ukr.net">
           <img src="assets/icons/gmail.svg" alt="">
         </a>
 
-        <button type="button" id="theme-toggle" onclick="toggleTheme()" class="header-icon-button hidden sm:flex" aria-label="Перемкнути тему"
-          title="Змінити тему">
+        <button type="button" id="theme-toggle" onclick="toggleTheme()" class="header-icon-button hidden sm:flex"
+          aria-label="Перемкнути тему" title="Змінити тему">
           <i data-lucide="sun" class="theme-icon-sun"></i>
           <i data-lucide="moon" class="theme-icon-moon"></i>
         </button>
@@ -124,7 +126,8 @@
               <span>Viber</span>
             </a>
 
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank" rel="noopener noreferrer" class="mobile-menu-action-btn sm:hidden">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank"
+              rel="noopener noreferrer" class="mobile-menu-action-btn sm:hidden">
               <img src="assets/icons/gmail.svg" alt="">
               <span>Пошта</span>
             </a>
@@ -144,6 +147,135 @@
       </div>
     </nav>
   </header>
+
+  <footer class="maxwidth1240 ">
+    <div class="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr] gap-8">
+      <div class="flex flex-col items-start gap-3.5">
+        <a href="index.html#" class="header-logo flex items-center" aria-label="ВСГ Велдінг — на початок сторінки">
+          <img src="assets/icons/logo.webp" alt="Логотип ВСГ Велдінг" class="header-logo-img">
+          <span class="header-logo-title">ВСГ Велдінг</span>
+        </a>
+
+        <p class="text-sm text-[var(--color-text-secondary)]">
+          Надійна навісна техніка та металоконструкції
+        </p>
+
+        <span class="footer-badge">Власне виробництво • Працюємо з ПДВ</span>
+        
+        <p class="footer-meta-item">
+          <i data-lucide="map-pin"></i>
+          <span>м. Ромни, вул. Глинська, 20</span>
+        </p>
+
+        <p class="footer-meta-item">
+          <i data-lucide="clock"></i>
+          <span>Пн–Пт: <time datetime="08:00">08:00</time> – <time datetime="17:00">17:00</time></span>
+        </p>
+      </div>
+
+      <nav aria-labelledby="footer-nav-title" class="flex flex-col gap-3">
+        <h3 id="footer-nav-title" class="footer-column-title">
+          Навігація
+        </h3>
+
+        <ul class="flex flex-col gap-2">
+          <li><a href="index.html" class="footer-page-button">Головна</a></li>
+          <li><a href="about.html" class="footer-page-button" aria-current="page">Про нас</a></li>
+          <li><a href="catalog.html" class="footer-page-button">Товари</a></li>
+          <li><a href="services.html" class="footer-page-button">Послуги</a></li>
+          <li><a href="order.html" class="footer-page-button">Заявка</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-directions-title" class="flex flex-col gap-3">
+        <h3 id="footer-directions-title" class="footer-column-title">
+          Напрямки роботи
+        </h3>
+
+        <ul class="flex flex-col gap-2">
+          <li><a href="services.html" class="footer-page-button">Навісна техніка</a></li>
+          <li><a href="services.html" class="footer-page-button">Металоконструкції</a></li>
+          <li><a href="services.html" class="footer-page-button">Ремонт причепів</a></li>
+          <li><a href="services.html" class="footer-page-button">Вироби за кресленнями</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex flex-col gap-3">
+        <h3 class="footer-column-title">
+          Контакти
+        </h3>
+
+        <address class="not-italic flex flex-col gap-2.5">
+          <!-- Київстар -->
+          <a href="tel:+380688709485" class="footer-contact-field">
+            <span class="footer-contact-icon">
+              <img src="assets/icons/phone.svg" alt="">
+            </span>
+            <span class="footer-contact-info">
+              <span class="footer-contact-label">Київстар</span>
+              <span class="footer-contact-value">+38 (068) 870-94-85</span>
+            </span>
+          </a>
+
+          <!-- Vodafone -->
+          <a href="tel:+380957913367" class="footer-contact-field">
+            <span class="footer-contact-icon">
+              <img src="assets/icons/phone.svg" alt="">
+            </span>
+            <span class="footer-contact-info">
+              <span class="footer-contact-label">Vodafone</span>
+              <span class="footer-contact-value">+38 (095) 791-33-67</span>
+            </span>
+          </a>
+
+          <!-- Пошта -->
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank"
+            rel="noopener noreferrer" class="footer-contact-field">
+            <span class="footer-contact-icon">
+              <img src="assets/icons/gmail.svg" alt="">
+            </span>
+            <span class="footer-contact-info">
+              <span class="footer-contact-label">Пошта для креслень</span>
+              <span class="footer-contact-value">vitaliy.grishchenko.1985@ukr.net</span>
+            </span>
+          </a>
+
+          <!-- Telegram -->
+          <a href="https://t.me/+380688709485" target="_blank" rel="noopener noreferrer" class="footer-contact-field">
+            <span class="footer-contact-icon">
+              <img src="assets/icons/telegram.svg" alt="">
+            </span>
+            <span class="footer-contact-info">
+              <span class="footer-contact-label">Telegram</span>
+              <span class="footer-contact-value">+38 (068) 870-94-85</span>
+            </span>
+          </a>
+
+          <!-- Viber -->
+          <a href="viber://chat?number=%2B380957913367" class="footer-contact-field">
+            <span class="footer-contact-icon">
+              <img src="assets/icons/viber.svg" alt="">
+            </span>
+            <span class="footer-contact-info">
+              <span class="footer-contact-label">Viber</span>
+              <span class="footer-contact-value">+38 (095) 791-33-67</span>
+            </span>
+          </a>
+        </address>
+      </div>
+    </div>
+
+    <div
+      class="border-t border-[var(--color-border)] py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="footer-copyright">
+        © 2026 ТОВ «ВСГ Велдінг». Усі права захищено.
+      </span>
+
+      <a href="privacy.html" class="footer-privacy-link">
+        Політика конфіденційності
+      </a>
+    </div>
+  </footer>
 
 </body>
 

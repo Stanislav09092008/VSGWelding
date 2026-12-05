@@ -70,28 +70,6 @@
   color: #e2e8f0;
 }
 
-.utility-track-feature {
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  display: inline-flex;
-  color: #34d399;
-  font-weight: 500;
-  background-color: rgba(6, 78, 59, 0.55);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  padding: 3px 10px;
-  border-radius: 9999px;
-}
-
-.utility-track-feature::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #34d399;
-  flex-shrink: 0;
-}
-
 /* Стилі для основної навігації */
 
 .main-nav {
