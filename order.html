@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТОВ «ВСГ Велдінг» — Виробництво навісної техніки та металообробка</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/header_style.css">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="js/create_icons.js" defer></script>
+  <script type="module" src="js/theme_toggle.js"></script>
+</head>
+
+<body>
+
+  <header class="flex flex-col sticky top-0 z-40">
+    <div class="utility-track maxwidth1240">
+      <div class="utility-group flex items-center gap-6">
+        <address class="utility-track-info not-italic">
+          <i data-lucide="map-pin" class="text-[var(--color-accent)]"></i> м. Ромни, Сумська обл. • вул. Глинська, 20
+        </address>
+
+        <p class="utility-track-feature">
+          Власне виробництво
+        </p>
+      </div>
+
+      <div class="utility-group utility-group-second flex items-center gap-6">
+        <p class="utility-track-feature">
+          Працюємо з ПДВ
+        </p>
+
+        <p class="utility-track-info">
+          <i data-lucide="clock" class="text-[var(--color-text-muted)]"></i> Пн–Пт: <time datetime="08:00">08:00</time>
+          – <time datetime="17:00">17:00</time>
+        </p>
+      </div>
+    </div>
+
+    <nav class="main-nav maxwidth1240 " aria-label="Головна навігація">
+      <a href="index.html" class="header-logo flex items-center shrink-0">
+        <img src="assets/icons/logo.webp" alt="Логотип ТОВ ВСГ Велдінг" class="header-logo-img">
+        <span class="header-logo-title">ВСГ Велдінг</span>
+      </a>
+
+      <div class="hidden lg:flex gap-6">
+        <a href="index.html" class="header-page-link">Головна</a>
+        <a href="about.html" class="header-page-link">Про нас</a>
+        <a href="catalog.html" class="header-page-link">Товари</a>
+        <a href="services.html" class="header-page-link">Послуги</a>
+        <a href="order.html" class="header-page-link" aria-current="page">Заявка</a>
+      </div>
+
+      <div class="flex gap-4">
+        <a href="tel:+380957913367" class="header-icon-button hidden sm:flex" aria-label="Зателефонувати"
+          title="+380 (95) 791-33-67">
+          <img src="assets/icons/phone.svg" alt="">
+        </a>
+
+        <a href="https://t.me/+380688709485" class="header-icon-button hidden sm:flex" target="_blank"
+          rel="noopener noreferrer" aria-label="Написати в Telegram" title="Telegram">
+          <img src="assets/icons/telegram.svg" alt="">
+        </a>
+
+        <a href="viber://chat?number=%2B380957913367" class="header-icon-button hidden sm:flex"
+          aria-label="Написати у Viber" title="Viber">
+          <img src="assets/icons/viber.svg" alt="">
+        </a>
+
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank" rel="noopener noreferrer" class="header-icon-button hidden sm:flex"
+          aria-label="Написати на пошту" title="vitaliy.grishchenko.1985@ukr.net">
+          <img src="assets/icons/gmail.svg" alt="">
+        </a>
+
+        <button type="button" id="theme-toggle" onclick="toggleTheme()" class="header-icon-button hidden sm:flex" aria-label="Перемкнути тему"
+          title="Змінити тему">
+          <i data-lucide="sun" class="theme-icon-sun"></i>
+          <i data-lucide="moon" class="theme-icon-moon"></i>
+        </button>
+
+        <a href="order.html" class="main-header-cta hidden lg:flex">
+          <i data-lucide="clipboard-paste"></i>
+          <span>Заявка</span>
+        </a>
+
+        <details class="mobile-menu-details relative lg:hidden">
+          <summary class="header-icon-button mobile-menu-trigger relative" aria-label="Меню навігації">
+            <i data-lucide="menu" class="menu-icon-open"></i>
+            <i data-lucide="x" class="menu-icon-close"></i>
+          </summary>
+
+          <div
+            class="mobile-menu-dropdown absolute top-full right-0 mt-2 w-56 flex flex-col items-start gap-2 p-4 rounded-xl bg-[var(--background-color1)] border border-[var(--color-border)] shadow-xl">
+            <a href="index.html" class="header-page-link">Головна</a>
+            <a href="about.html" class="header-page-link">Про нас</a>
+            <a href="catalog.html" class="header-page-link">Товари</a>
+            <a href="services.html" class="header-page-link">Послуги</a>
+
+            <hr class="w-full border-[var(--color-border)] my-1">
+
+            <a href="tel:+380957913367" class="mobile-menu-action-btn sm:hidden">
+              <img src="assets/icons/phone.svg" alt="">
+              <span>Телефон</span>
+            </a>
+
+            <a href="https://t.me/+380688709485" class="mobile-menu-action-btn sm:hidden" target="_blank"
+              rel="noopener noreferrer">
+              <img src="assets/icons/telegram.svg" alt="">
+              <span>Telegram</span>
+            </a>
+
+            <a href="viber://chat?number=%2B380957913367" class="mobile-menu-action-btn sm:hidden">
+              <img src="assets/icons/viber.svg" alt="">
+              <span>Viber</span>
+            </a>
+
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank" rel="noopener noreferrer" class="mobile-menu-action-btn sm:hidden">
+              <img src="assets/icons/gmail.svg" alt="">
+              <span>Пошта</span>
+            </a>
+
+            <button type="button" onclick="toggleTheme()" class="mobile-menu-action-btn js-theme-toggle sm:hidden">
+              <i data-lucide="sun" class="theme-icon-sun"></i>
+              <i data-lucide="moon" class="theme-icon-moon"></i>
+              <span>Тема</span>
+            </button>
+
+            <a href="order.html" class="main-header-cta w-full">
+              <i data-lucide="clipboard-paste"></i>
+              <span>Заявка</span>
+            </a>
+          </div>
+        </details>
+      </div>
+    </nav>
+  </header>
+
+</body>
+
+</html>

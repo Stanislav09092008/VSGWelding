@@ -1,0 +1,402 @@
+/* Стилі контейнера верхньої смуги */
+
+.utility-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 40px;
+  background-color: var(--utility_bar_background_color);
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 16px;
+  overflow: hidden;
+}
+
+/* Стилі адаптивності верхньої смуги */
+@media (max-width: 825px) {
+  .utility-track {
+    padding-inline: 0;
+  }
+
+  .utility-group {
+    position: absolute;
+    left: 0;
+    width: max-content;
+    transform: translateX(100vw);
+    animation: utilityRelay 30s linear infinite;
+  }
+
+  /* Друга група стартує на половині 30-секундного циклу (через 15 секунд) */
+  .utility-group-second {
+    animation-delay: 15s;
+  }
+
+  .utility-track:hover .utility-group {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes utilityRelay {
+  0% {
+    transform: translateX(100vw);
+  }
+  90% {
+    transform: translateX(-100%);
+  }
+  90.001%,
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+/* Стилі для елементів верхньої смуги */
+
+.utility-track [data-lucide],
+.utility-track .lucide {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.utility-track-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.utility-track-feature {
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  display: inline-flex;
+  color: #34d399;
+  font-weight: 500;
+  background-color: rgba(6, 78, 59, 0.55);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+.utility-track-feature::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #34d399;
+  flex-shrink: 0;
+}
+
+/* Стилі для основної навігації */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 80px;
+  background-color: var(--background-color1);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Стилі логотипа у хедері */
+
+.header-logo {
+  gap: 12px;
+  text-decoration: none;
+}
+
+.header-logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(11, 19, 32, 0.28));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.header-logo:hover .header-logo-img {
+  transform: scale(1.05);
+}
+
+[data-theme="dark"] .header-logo-img {
+  filter: drop-shadow(0 0 10px rgba(217, 93, 36, 0.35)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+}
+
+.header-logo-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-text-main);
+  transition: color 0.2s ease;
+}
+
+.header-logo:hover .header-logo-title {
+  color: var(--color-accent);
+}
+
+/* Стилі для навігації по сторінках */
+
+.header-page-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  /* Забороняє перенос назви пункту меню (наприклад, «Про нас») на два рядки */
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  /* Прибирає стандартне браузерне підкреслення тегу <a> */
+  text-decoration: none;
+  /* Забезпечує плавну зміну кольору тексту при наведенні курсора */
+  transition: color 0.2s ease;
+}
+
+.header-page-link:hover {
+  color: var(--color-accent);
+}
+
+.header-page-link[aria-current="page"] {
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.header-page-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: 9999px;
+  /* Точка старту масштабування — лівий край, щоб лінія розгорталася зліва направо */
+  transform-origin: left center;
+  /* Запускає анімацію navUnderlineAppear на 0.75s із плавним уповільненням; forwards фіксує фінальний кадр (лінія не зникає) */
+  animation: navUnderlineAppear 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* @keyframes описує проміжні кадри анімації появи акцентної лінії під активним пунктом меню */
+@keyframes navUnderlineAppear {
+  /* Початковий стан при завантаженні сторінки: ширина лінії стиснута в нуль, елемент прозорий */
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  /* Кінцевий стан: лінія розгорнута на 100% ширини тексту та повністю видима */
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Іконкові кнопки хедера */
+
+.header-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: var(--background-color2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.header-icon-button:hover {
+  border-color: var(--color-accent);
+}
+
+/* [data-lucide] резервує габарити іконки до завантаження JS, щоб уникнути зсуву макета (CLS = 0) */
+.header-icon-button [data-lucide],
+.header-icon-button .lucide {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.header-icon-button img {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* У світлій темі показуємо іконку місяця, сонце приховуємо */
+.theme-icon-sun {
+  display: none;
+}
+
+/* У темній темі показуємо іконку сонця, місяць приховуємо */
+[data-theme="dark"] .theme-icon-sun {
+  display: inline-block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+/* Головна кнопка заявки у хедері */
+
+.main-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background-color: var(--cta-bg);
+  border: 1px solid var(--color-border-dark);
+  color: var(--color-text-light);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.main-header-cta:hover {
+  background-color: var(--cta-bg-hover);
+}
+
+/* [data-lucide] резервує габарити іконки до завантаження JS, щоб уникнути зсуву макета (CLS = 0) */
+.main-header-cta [data-lucide],
+.main-header-cta .lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Мобільне меню (<details> / <summary>) */
+
+.mobile-menu-trigger {
+  list-style: none;
+}
+
+.mobile-menu-trigger::-webkit-details-marker {
+  display: none;
+}
+
+/* Мобільне меню (<details> / <summary>) */
+
+.mobile-menu-trigger {
+  list-style: none;
+}
+
+.mobile-menu-trigger::-webkit-details-marker {
+  display: none;
+}
+
+/* Анімація перемикання іконок бургер <-> хрестик */
+.mobile-menu-trigger .menu-icon-open,
+.mobile-menu-trigger .menu-icon-close {
+  position: absolute;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-menu-trigger .menu-icon-open {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.mobile-menu-trigger .menu-icon-close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.mobile-menu-details[open] .menu-icon-open {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.mobile-menu-details[open] .menu-icon-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.mobile-menu-details[open] .mobile-menu-trigger {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Затримка приховування вмісту <details> при закритті */
+.mobile-menu-details::details-content {
+  transition: content-visibility 0.30s allow-discrete;
+}
+
+/* Анімація появи та зникнення випадаючої картки */
+.mobile-menu-dropdown {
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-menu-details[open] .mobile-menu-dropdown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+@starting-style {
+  .mobile-menu-details[open] .mobile-menu-dropdown {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+}
+
+/* Кнопки контактів і теми у мобільному меню (< 640px) */
+
+.mobile-menu-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background-color: var(--background-color2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mobile-menu-action-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text-main);
+}
+
+.mobile-menu-action-btn img,
+.mobile-menu-action-btn [data-lucide],
+.mobile-menu-action-btn .lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
