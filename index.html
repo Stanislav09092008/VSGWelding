@@ -15,6 +15,7 @@
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/header_style.css">
+  <link rel="stylesheet" href="css/index_style.css">
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="js/create_icons.js" defer></script>
@@ -47,7 +48,7 @@
       </div>
     </div>
 
-    <nav class="main-nav maxwidth1240 " aria-label="Головна навігація">
+    <nav class="main-nav maxwidth1240" aria-label="Головна навігація">
       <a href="index.html" class="header-logo flex items-center shrink-0">
         <img src="assets/icons/logo.webp" alt="Логотип ТОВ ВСГ Велдінг" class="header-logo-img">
         <span class="header-logo-title">ВСГ Велдінг</span>
@@ -77,18 +78,19 @@
           <img src="assets/icons/viber.svg" alt="">
         </a>
 
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank" rel="noopener noreferrer" class="header-icon-button hidden sm:flex"
-          aria-label="Написати на пошту" title="vitaliy.grishchenko.1985@ukr.net">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank"
+          rel="noopener noreferrer" class="header-icon-button hidden sm:flex" aria-label="Написати на пошту"
+          title="vitaliy.grishchenko.1985@ukr.net">
           <img src="assets/icons/gmail.svg" alt="">
         </a>
 
-        <button type="button" id="theme-toggle" onclick="toggleTheme()" class="header-icon-button hidden sm:flex" aria-label="Перемкнути тему"
-          title="Змінити тему">
+        <button type="button" id="theme-toggle" onclick="toggleTheme()" class="header-icon-button hidden sm:flex"
+          aria-label="Перемкнути тему" title="Змінити тему">
           <i data-lucide="sun" class="theme-icon-sun"></i>
           <i data-lucide="moon" class="theme-icon-moon"></i>
         </button>
 
-        <a href="order.html" class="main-header-cta hidden lg:flex">
+        <a href="order.html" class="btn-dark hidden lg:flex">
           <i data-lucide="clipboard-paste"></i>
           <span>Заявка</span>
         </a>
@@ -124,18 +126,19 @@
               <span>Viber</span>
             </a>
 
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank" rel="noopener noreferrer" class="mobile-menu-action-btn sm:hidden">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank"
+              rel="noopener noreferrer" class="mobile-menu-action-btn sm:hidden">
               <img src="assets/icons/gmail.svg" alt="">
               <span>Пошта</span>
             </a>
 
-            <button type="button" onclick="toggleTheme()" class="mobile-menu-action-btn sm:hidden">
+            <button type="button" onclick="toggleTheme()" class="btn-secondary w-full sm:hidden">
               <i data-lucide="sun" class="theme-icon-sun"></i>
               <i data-lucide="moon" class="theme-icon-moon"></i>
               <span>Тема</span>
             </button>
 
-            <a href="order.html" class="main-header-cta w-full">
+            <a href="order.html" class="btn-dark w-full">
               <i data-lucide="clipboard-paste"></i>
               <span>Заявка</span>
             </a>
@@ -144,6 +147,31 @@
       </div>
     </nav>
   </header>
+
+  <main>
+    <section class="hero-section maxwidth1240 flex items-center">
+      <div class="flex flex-col gap-6">
+        <div class="hero-badge">
+          <i data-lucide="anvil" aria-hidden="true"></i>
+          <span>Серійні та індивідуальні вироби</span>
+        </div>
+        <h1 class="hero-title">Виготовлення навісної техніки та металоконструкцій</h1>
+        <p class="hero-description">Виготовляємо корчувачі, металеві ферми та каркаси, ремонтуємо причепи. Беремо
+          індивідуальні замовлення на ремонт та виготовлення виробів з металу за вашими розмірами чи кресленнями.</p>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="order.html" class="btn-primary">
+            <i data-lucide="calculator" aria-hidden="true"></i>
+            <span>Прорахувати замовлення</span>
+          </a>
+
+          <a href="services.html" class="btn-dark">
+            <i data-lucide="wrench" aria-hidden="true"></i>
+            <span>Переглянути послуги</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
 </body>
 

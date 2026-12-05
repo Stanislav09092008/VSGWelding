@@ -7,11 +7,22 @@
   --color-text-light: #f8fafc;
   --color-text-muted: #94a3b8;
   --color-accent: #ea580c;
-  --color-accent-hover: #c2410c;
   --color-border: #e2e8f0;
   --color-border-dark: #1e293b;
   --cta-bg: #0b1320;
   --cta-bg-hover: #162032;
+
+  /* Головна акцентна кнопка (.btn-primary) */
+  --primary-button-bg-hover: color-mix(in srgb, var(--color-accent) 90%, yellow);
+  --primary-button-shadow-hover: 0 6px 24px color-mix(in srgb, var(--color-accent) 55%, transparent);
+
+  /* Другорядна темна кнопка (.btn-dark) */
+  --dark-button-border-hover: #475569;
+  --dark-button-shadow-hover: 0 0px 0px rgba(11, 19, 32, 0.35);
+
+  /* Спокійна кнопка для карток (.btn-secondary) */
+  --secondary-button-bg: color-mix(in srgb, var(--background-color2) 65%, var(--color-border));
+  --secondary-button-bg-hover: color-mix(in srgb, var(--background-color2) 30%, var(--color-border));
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --container-width: 1240px;
@@ -27,6 +38,12 @@
   --color-border: #1e293b;
   --cta-bg: #1e293b;
   --cta-bg-hover: #334155;
+
+  --dark-button-border-hover: #64748b;
+  --dark-button-shadow-hover: 0 0 20px rgba(0, 0, 0, 0.6);
+
+  --secondary-button-bg: var(--background-color2);
+  --secondary-button-bg-hover: color-mix(in srgb, var(--background-color2) 88%, white);
 }
 
 *,
@@ -46,6 +63,96 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Універсальні кнопки сайту */
+
+.btn-primary,
+.btn-dark,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-primary [data-lucide],
+.btn-primary .lucide,
+.btn-dark [data-lucide],
+.btn-dark .lucide,
+.btn-secondary [data-lucide],
+.btn-secondary .lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+  flex-shrink: 0;
+}
+
+/* 1. Головна акцентна кнопка */
+.btn-primary {
+  background-color: var(--color-accent);
+  border: 1px solid transparent;
+  color: var(--color-text-light);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-button-bg-hover);
+  box-shadow: var(--primary-button-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* 2. Другорядна контрастна кнопка */
+.btn-dark {
+  background-color: var(--cta-bg);
+  border: 1px solid var(--color-border-dark);
+  color: var(--color-text-light);
+}
+
+.btn-dark:hover {
+  background-color: var(--cta-bg-hover);
+  border-color: var(--dark-button-border-hover);
+  box-shadow: var(--dark-button-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-dark:active {
+  transform: translateY(0);
+}
+
+/* 3. Нейтральна кнопка для карток */
+.btn-secondary {
+  background-color: var(--secondary-button-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-main);
+}
+
+.btn-secondary:hover {
+  background-color: var(--secondary-button-bg-hover);
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
 }
 
 .maxwidth1240 {
