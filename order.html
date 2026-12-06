@@ -63,10 +63,28 @@
       </div>
 
       <div class="flex gap-4">
-        <a href="tel:+380957913367" class="header-icon-button hidden sm:flex" aria-label="Зателефонувати"
-          title="+380 (95) 791-33-67">
-          <img src="assets/icons/phone.svg" alt="">
-        </a>
+        <details class="mobile-menu-details relative hidden sm:flex">
+          <summary class="header-icon-button mobile-menu-trigger relative" aria-label="Меню навігації">
+            <img src="assets/icons/phone.svg" alt="">
+          </summary>
+
+          <div
+            class="mobile-menu-dropdown absolute top-full right-0 mt-2 w-56 flex flex-col items-start rounded-xl bg-[var(--background-color1)] border border-[var(--color-border)] shadow-xl">
+            <!-- Київстар -->
+            <a href="tel:+380688709485" class="mobile-menu-action-btn !bg-transparent !border-transparent">
+              <img src="assets/icons/phone.svg" alt="">
+              <span>Київстар</span>
+            </a>
+
+            <hr class="w-full border-t border-[var(--color-border)]">
+
+            <!-- Vodafone -->
+            <a href="tel:+380957913367" class="mobile-menu-action-btn !bg-transparent !border-transparent">
+              <img src="assets/icons/phone.svg" alt="">
+              <span>Vodafone</span>
+            </a>
+          </div>
+        </details>
 
         <a href="https://t.me/+380688709485" class="header-icon-button hidden sm:flex" target="_blank"
           rel="noopener noreferrer" aria-label="Написати в Telegram" title="Telegram">
@@ -109,9 +127,14 @@
 
             <hr class="w-full border-[var(--color-border)] my-1">
 
+            <a href="tel:+380688709485" class="mobile-menu-action-btn sm:hidden">
+              <img src="assets/icons/phone.svg" alt="">
+              <span>Київстар</span>
+            </a>
+
             <a href="tel:+380957913367" class="mobile-menu-action-btn sm:hidden">
               <img src="assets/icons/phone.svg" alt="">
-              <span>Телефон</span>
+              <span>Vodafone</span>
             </a>
 
             <a href="https://t.me/+380688709485" class="mobile-menu-action-btn sm:hidden" target="_blank"
@@ -136,7 +159,7 @@
               <span>Тема</span>
             </button>
 
-            <a href="order.html" class="btn-dark w-full">
+            <a href="order.html" class="btn-dark w-full" aria-current="page">
               <i data-lucide="clipboard-paste"></i>
               <span>Заявка</span>
             </a>
