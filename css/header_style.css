@@ -25,12 +25,12 @@
     left: 0;
     width: max-content;
     transform: translateX(100vw);
-    animation: utilityRelay 30s linear infinite;
+    animation: utilityRelay 40s linear infinite;
   }
 
-  /* Друга група стартує на половині 30-секундного циклу (через 15 секунд) */
+  /* Друга група стартує на половині 40-секундного циклу (через 20 секунд) */
   .utility-group-second {
-    animation-delay: 15s;
+    animation-delay: 20s;
   }
 
   .utility-track:hover .utility-group {
