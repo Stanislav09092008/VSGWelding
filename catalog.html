@@ -15,11 +15,13 @@
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/header_style.css">
+  <link rel="stylesheet" href="css/catalog_style.css">
   <link rel="stylesheet" href="css/footer_style.css">
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="js/create_icons.js" defer></script>
   <script type="module" src="js/theme_toggle.js"></script>
+  <script src="js/catalog.js" defer></script>
 </head>
 
 <body>
@@ -48,7 +50,7 @@
       </div>
     </div>
 
-    <nav class="main-nav maxwidth1240 " aria-label="Головна навігація">
+    <nav class="main-nav maxwidth1240" aria-label="Головна навігація">
       <a href="index.html" class="header-logo flex items-center shrink-0">
         <img src="assets/icons/logo.webp" alt="Логотип ТОВ ВСГ Велдінг" class="header-logo-img">
         <span class="header-logo-title">ВСГ Велдінг</span>
@@ -171,7 +173,86 @@
     </nav>
   </header>
 
-  <footer class="maxwidth1240 ">
+  <main>
+    <section id="catalog-grid"
+      class="maxwidth1240 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 justify-items-center gap-6">
+      <!-- Сюди JS підставить картки з products.json -->
+    </section>
+
+    <section class="catalog-info-section maxwidth1240 py-8 md:py-11" aria-labelledby="catalog-info-heading">
+      <header class="mb-6">
+        <h2 id="catalog-info-heading" class="catalog-info-title mb-1">
+          Умови оплати, доставки та повернення
+        </h2>
+        <p class="catalog-info-subtitle">
+          Загальні правила замовлення продукції нашого виробництва для всіх позицій каталогу
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
+
+        <!-- Картка 1: Умови оплати -->
+        <article class="catalog-info-card flex flex-col w-full p-5">
+          <div class="flex items-center gap-3 mb-2.5">
+            <div class="catalog-info-icon-box inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="credit-card"></i>
+            </div>
+            <h3 class="catalog-info-card-title">Умови оплати</h3>
+          </div>
+          <p class="catalog-info-card-desc mb-2.5">
+            Працюємо з ПДВ та ФОП. Відправка замовлень здійснюється за умови передоплати:
+          </p>
+          <ul class="catalog-info-list flex flex-col gap-1.5 mt-auto">
+            <li class="catalog-info-list-item">Безготівковий розрахунок за реквізитами;</li>
+            <li class="catalog-info-list-item">Післяплата при отриманні (з частковою передоплатою на доставку);</li>
+            <li class="catalog-info-list-item">Готівковий розрахунок під час самовивозу з виробництва.</li>
+            <li class="catalog-info-list-item">Надаємо рік гарантії на нашу продукцію.</li>
+          </ul>
+        </article>
+
+        <!-- Картка 2: Умови доставки -->
+        <article class="catalog-info-card flex flex-col w-full p-5">
+          <div class="flex items-center gap-3 mb-2.5">
+            <div class="catalog-info-icon-box inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="truck"></i>
+            </div>
+            <h3 class="catalog-info-card-title">Умови доставки</h3>
+          </div>
+          <p class="catalog-info-card-desc mb-2.5">
+            Організовуємо оперативне відвантаження навісної техніки та конструкцій по всій Україні:
+          </p>
+          <ul class="catalog-info-list flex flex-col gap-1.5 mt-auto">
+            <li class="catalog-info-list-item">Транспортними компаніями <strong>Нова Пошта</strong> та
+              <strong>Делівері</strong>;</li>
+            <li class="catalog-info-list-item">Пошук вигідного попутного транспорту для великогабаритних агрегатів;</li>
+            <li class="catalog-info-list-item">Самовивіз зі складу виробництва у м. Ромни.</li>
+          </ul>
+        </article>
+
+        <!-- Картка 3: Умови повернення -->
+        <article class="catalog-info-card flex flex-col w-full p-5">
+          <div class="flex items-center gap-3 mb-2.5">
+            <div class="catalog-info-icon-box inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <i data-lucide="rotate-ccw"></i>
+            </div>
+            <h3 class="catalog-info-card-title">Умови повернення</h3>
+          </div>
+          <p class="catalog-info-card-desc mb-2.5">
+            Повернення та обмін товару належної якості можливі протягом <strong>14 днів</strong> відповідно до
+            законодавства України за умов:
+          </p>
+          <ul class="catalog-info-list flex flex-col gap-1.5 mt-auto">
+            <li class="catalog-info-list-item">Відсутності слідів експлуатації, подряпин чи сколів;</li>
+            <li class="catalog-info-list-item">Збереження повної комплектації, заводського маркування та упаковки;</li>
+            <li class="catalog-info-list-item">Зворотна доставка здійснюється за попередньою домовленістю.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="maxwidth1240">
     <div class="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr] gap-8">
       <div class="flex flex-col items-start gap-3.5">
         <a href="index.html#" class="header-logo flex items-center" aria-label="ВСГ Велдінг — на початок сторінки">
@@ -184,7 +265,7 @@
         </p>
 
         <span class="footer-badge">Власне виробництво • Працюємо з ПДВ</span>
-        
+
         <p class="footer-meta-item">
           <i data-lucide="map-pin"></i>
           <span>м. Ромни, вул. Глинська, 20</span>

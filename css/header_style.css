@@ -12,6 +12,7 @@
   font-size: 12px;
   line-height: 16px;
   overflow: hidden;
+  transition: background-color 0.2s ease;
 }
 
 /* Стилі адаптивності верхньої смуги */
@@ -96,7 +97,7 @@
   object-fit: contain;
   flex-shrink: 0;
   filter: drop-shadow(0 3px 6px rgba(11, 19, 32, 0.28));
-  transition: transform 0.25s ease, filter 0.25s ease;
+  transition: transform 0.25s ease, filter 0.2s ease;
 }
 
 .header-logo:hover .header-logo-img {
@@ -293,7 +294,9 @@
   pointer-events: none;
   transition:
     opacity 0.5s ease,
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .mobile-menu-details[open] .mobile-menu-dropdown {
@@ -341,4 +344,8 @@
   height: 20px;
   stroke-width: 2;
   flex-shrink: 0;
+}
+
+.mobile-menu-dropdown hr {
+  transition: border-color 0.2s ease;
 }

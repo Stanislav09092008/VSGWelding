@@ -1,0 +1,142 @@
+[
+  {
+    "id": "prod-01",
+    "slug": "zahoplennya-dlya-gilok-i-kolod",
+    "status": "Під замовлення",
+    "title": "Захоплення для гілок і колод",
+    "shortDesc": "Підходить для Manitou, JCB, телескопічних та фронтальних навантажувачів",
+    "price": "111 200 ₴",
+    "images": [
+      "/assets/images/products/zahoplennya-dlya-gilok-i-kolod/main.webp",
+      "/assets/images/products/zahoplennya-dlya-gilok-i-kolod/1.webp",
+      "/assets/images/products/zahoplennya-dlya-gilok-i-kolod/2.webp",
+      "/assets/images/products/zahoplennya-dlya-gilok-i-kolod/3.webp"
+    ],
+    "description": [
+      "Захват для гілля дозволяє швидко перенести гілля та колоди з точки А в точку Б, розчистити лісосмуги або завантажити деревину в транспорт.",
+      "Встановлюється на телескопічні навантажувачі Manitou, JCB та аналогічні моделі. Можливе встановлення на фронтальні навантажувачі з адаптацією кріплення під вашу техніку."
+    ],
+    "specs": [
+      {
+        "name": "Ширина захвату",
+        "value": "240 см"
+      },
+      {
+        "name": "Глибина захвату",
+        "value": "110 см"
+      },
+      {
+        "name": "Максимальна висота відкривання",
+        "value": "200 см"
+      },
+      {
+        "name": "Тип приводу",
+        "value": "Гідравлічний"
+      },
+      {
+        "name": "Сумісність",
+        "value": "Manitou, JCB, телескопічні та фронтальні навантажувачі"
+      }
+    ]
+  },
+  {
+    "id": "prod-02",
+    "slug": "korchuvach-krocodyl",
+    "status": "Під замовлення",
+    "title": "Корчувач «Крокодил»",
+    "shortDesc": "Підходить для тракторів ХТЗ, Claas, Fendt, John Deere та інших аналогів",
+    "price": "64 000 ₴",
+    "images": [
+      "/assets/images/products/korchuvach-krocodyl/main.webp",
+      "/assets/images/products/korchuvach-krocodyl/1.webp",
+      "/assets/images/products/korchuvach-krocodyl/2.webp",
+      "/assets/images/products/korchuvach-krocodyl/3.webp"
+    ],
+    "description": [
+      "Гідравлічний щелепний корчувач призначений для швидкого видалення пнів, дерев діаметром до 20 см, коріння та чагарників.",
+      "Підходить для тракторів ХТЗ, Claas, Fendt, John Deere та інших аналогів. За індивідуальним замовленням можемо виготовити посилену версію для корчування пнів більшого діаметра."
+    ],
+    "specs": [
+      {
+        "name": "Максимальний діаметр стовбура / пня",
+        "value": "до 20 см (можливе посилення під замовлення)"
+      },
+      {
+        "name": "Тип приводу",
+        "value": "Гідравлічний"
+      },
+      {
+        "name": "Конструкція",
+        "value": "Щелепний захват"
+      },
+      {
+        "name": "Сумісність",
+        "value": "ХТЗ, Claas, Fendt, John Deere та аналоги"
+      }
+    ]
+  },
+  {
+    "id": "prod-03",
+    "slug": "hlybokorychuvach-pniv",
+    "status": "В наявності",
+    "title": "Глибокорихувач-корчувач пнів",
+    "shortDesc": "Агрегатується з тракторами Т-150 та потужнішими аналогами",
+    "price": "30 000 ₴",
+    "images": [
+      "/assets/images/products/hlybokorychuvach-pniv/main.webp",
+      "/assets/images/products/hlybokorychuvach-pniv/1.webp",
+      "/assets/images/products/hlybokorychuvach-pniv/2.webp",
+      "/assets/images/products/hlybokorychuvach-pniv/3.webp"
+    ],
+    "description": [
+      "Призначений для швидкого та ефективного викорчовування пнів діаметром до 20 см. Агрегатується з тракторами Т-150 і вище.",
+      "Можливе виготовлення за індивідуальними кресленнями замовника та встановлення додаткового гідроциліндра замість центральної тяги."
+    ],
+    "specs": [
+      {
+        "name": "Максимальний діаметр пня",
+        "value": "до 20 см"
+      },
+      {
+        "name": "Сумісність з тракторами",
+        "value": "Т-150 та вище"
+      },
+      {
+        "name": "Опції",
+        "value": "Індивідуальні креслення, гідроциліндр замість центральної тяги"
+      }
+    ]
+  },
+  {
+    "id": "prod-04",
+    "slug": "vykorchovuvach-hlybokorozpushuvach",
+    "status": "В наявності",
+    "title": "Викорчовувач-глибокорозпушувач",
+    "shortDesc": "Агрегатується з тракторами К-700, John Deere, Claas, New Holland",
+    "price": "78 200 ₴",
+    "images": [
+      "/assets/images/products/korchuvach-hlybokorozpyshyvach/main.webp",
+      "/assets/images/products/korchuvach-hlybokorozpyshyvach/1.webp",
+      "/assets/images/products/korchuvach-hlybokorozpyshyvach/2.webp",
+      "/assets/images/products/korchuvach-hlybokorozpyshyvach/3.webp"
+    ],
+    "description": [
+      "Призначений для швидкого видалення залишків після корчування та дрібного коріння. Агрегатується з тракторами К-700, John Deere, Claas, New Holland.",
+      "Можливе виготовлення агрегату за індивідуальними кресленнями замовника з урахуванням усіх побажань."
+    ],
+    "specs": [
+      {
+        "name": "Призначення",
+        "value": "Видалення залишків після корчування, дрібного коріння"
+      },
+      {
+        "name": "Сумісність з тракторами",
+        "value": "К-700, John Deere, Claas, New Holland"
+      },
+      {
+        "name": "Опції",
+        "value": "Виготовлення за індивідуальними кресленнями замовника"
+      }
+    ]
+  }
+]
