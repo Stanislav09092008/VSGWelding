@@ -41,16 +41,16 @@
   },
   {
     "id": "prod-02",
-    "slug": "korchuvach-krocodyl",
+    "slug": "korchuvach-krokodyl",
     "status": "Під замовлення",
     "title": "Корчувач «Крокодил»",
     "shortDesc": "Підходить для тракторів ХТЗ, Claas, Fendt, John Deere та інших аналогів",
     "price": "64 000 ₴",
     "images": [
-      "/assets/images/products/korchuvach-krocodyl/main.webp",
-      "/assets/images/products/korchuvach-krocodyl/1.webp",
-      "/assets/images/products/korchuvach-krocodyl/2.webp",
-      "/assets/images/products/korchuvach-krocodyl/3.webp"
+      "/assets/images/products/korchuvach-krokodyl/main.webp",
+      "/assets/images/products/korchuvach-krokodyl/1.webp",
+      "/assets/images/products/korchuvach-krokodyl/2.webp",
+      "/assets/images/products/korchuvach-krokodyl/3.webp"
     ],
     "description": [
       "Гідравлічний щелепний корчувач призначений для швидкого видалення пнів, дерев діаметром до 20 см, коріння та чагарників.",
