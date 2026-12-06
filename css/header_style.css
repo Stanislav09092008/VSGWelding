@@ -42,10 +42,10 @@
   0% {
     transform: translateX(100vw);
   }
-  90% {
+  50% {
     transform: translateX(-100%);
   }
-  90.001%,
+  50.001%,
   100% {
     transform: translateX(100vw);
   }
