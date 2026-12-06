@@ -63,10 +63,28 @@
       </div>
 
       <div class="flex gap-4">
-        <a href="tel:+380957913367" class="header-icon-button hidden sm:flex" aria-label="Зателефонувати"
-          title="+380 (95) 791-33-67">
-          <img src="assets/icons/phone.svg" alt="">
-        </a>
+        <details class="mobile-menu-details relative hidden sm:flex">
+          <summary class="header-icon-button mobile-menu-trigger relative" aria-label="Меню навігації">
+            <img src="assets/icons/phone.svg" alt="">
+          </summary>
+
+          <div
+            class="mobile-menu-dropdown absolute top-full right-0 mt-2 w-56 flex flex-col items-start rounded-xl bg-[var(--background-color1)] border border-[var(--color-border)] shadow-xl">
+            <!-- Київстар -->
+            <a href="tel:+380688709485" class="mobile-menu-action-btn !bg-transparent !border-transparent">
+              <img src="assets/icons/phone.svg" alt="">
+              <span>Київстар</span>
+            </a>
+
+            <hr class="w-full border-t border-[var(--color-border)]">
+
+            <!-- Vodafone -->
+            <a href="tel:+380957913367" class="mobile-menu-action-btn !bg-transparent !border-transparent">
+              <img src="assets/icons/phone.svg" alt="">
+              <span>Vodafone</span>
+            </a>
+          </div>
+        </details>
 
         <a href="https://t.me/+380688709485" class="header-icon-button hidden sm:flex" target="_blank"
           rel="noopener noreferrer" aria-label="Написати в Telegram" title="Telegram">
@@ -78,13 +96,14 @@
           <img src="assets/icons/viber.svg" alt="">
         </a>
 
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank" rel="noopener noreferrer" class="header-icon-button hidden sm:flex"
-          aria-label="Написати на пошту" title="vitaliy.grishchenko.1985@ukr.net">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank"
+          rel="noopener noreferrer" class="header-icon-button hidden sm:flex" aria-label="Написати на пошту"
+          title="vitaliy.grishchenko.1985@ukr.net">
           <img src="assets/icons/gmail.svg" alt="">
         </a>
 
-        <button type="button" id="theme-toggle" onclick="toggleTheme()" class="header-icon-button hidden sm:flex" aria-label="Перемкнути тему"
-          title="Змінити тему">
+        <button type="button" id="theme-toggle" onclick="toggleTheme()" class="header-icon-button hidden sm:flex"
+          aria-label="Перемкнути тему" title="Змінити тему">
           <i data-lucide="sun" class="theme-icon-sun"></i>
           <i data-lucide="moon" class="theme-icon-moon"></i>
         </button>
@@ -109,9 +128,14 @@
 
             <hr class="w-full border-[var(--color-border)] my-1">
 
+            <a href="tel:+380688709485" class="mobile-menu-action-btn sm:hidden">
+              <img src="assets/icons/phone.svg" alt="">
+              <span>Київстар</span>
+            </a>
+
             <a href="tel:+380957913367" class="mobile-menu-action-btn sm:hidden">
               <img src="assets/icons/phone.svg" alt="">
-              <span>Телефон</span>
+              <span>Vodafone</span>
             </a>
 
             <a href="https://t.me/+380688709485" class="mobile-menu-action-btn sm:hidden" target="_blank"
@@ -125,7 +149,8 @@
               <span>Viber</span>
             </a>
 
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank" rel="noopener noreferrer" class="mobile-menu-action-btn sm:hidden">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vitaliy.grishchenko.1985@ukr.net" target="_blank"
+              rel="noopener noreferrer" class="mobile-menu-action-btn sm:hidden">
               <img src="assets/icons/gmail.svg" alt="">
               <span>Пошта</span>
             </a>
@@ -146,7 +171,7 @@
     </nav>
   </header>
 
-    <footer class="maxwidth1240 ">
+  <footer class="maxwidth1240 ">
     <div class="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr] gap-8">
       <div class="flex flex-col items-start gap-3.5">
         <a href="index.html#" class="header-logo flex items-center" aria-label="ВСГ Велдінг — на початок сторінки">
@@ -159,7 +184,7 @@
         </p>
 
         <span class="footer-badge">Власне виробництво • Працюємо з ПДВ</span>
-        
+
         <p class="footer-meta-item">
           <i data-lucide="map-pin"></i>
           <span>м. Ромни, вул. Глинська, 20</span>
@@ -263,7 +288,8 @@
       </div>
     </div>
 
-    <div class="border-t border-[var(--color-border)] py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div
+      class="border-t border-[var(--color-border)] py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
       <span class="footer-copyright">
         © 2026 ТОВ «ВСГ Велдінг». Усі права захищено.
       </span>
