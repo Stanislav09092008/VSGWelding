@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/header_style.css">
   <link rel="stylesheet" href="css/footer_style.css">
+  <link rel="stylesheet" href="css/services_style.css">
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script src="js/create_icons.js" defer></script>
@@ -170,6 +171,72 @@
       </div>
     </nav>
   </header>
+
+  <main>
+    <section id="plazmova-rizka" class="maxwidth1240 grid grid-cols-1 items-stretch gap-8 py-10 lg:grid-cols-[1.15fr_1fr] lg:gap-10" aria-labelledby="plasma-title">
+      <div class="order-2 flex flex-col items-start justify-center gap-5 lg:order-1">
+        <header class="flex flex-col items-start gap-2.5">
+          <span class="footer-badge whitespace-normal">Розкрій металу на верстаті з ЧПК</span>
+          <h1 id="plasma-title" class="service-section-title">Плазмова різка металу</h1>
+          <p class="service-section-desc">
+            Виконуємо точний фігурний та прямолінійний розкрій листового металу за вашими кресленнями (DXF, DWG) або ескізами. Працюємо як із власним металопрокатом, так і з матеріалом замовника.
+          </p>
+        </header>
+
+        <dl class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="service-spec-item">
+            <dt>Розмір робочого столу</dt>
+            <dd>1500 × 3000 мм (150 × 300 см)</dd>
+          </div>
+          <div class="service-spec-item">
+            <dt>Документація</dt>
+            <dd>DXF, DWG або ескіз від руки</dd>
+          </div>
+          <div class="service-spec-item sm:col-span-2">
+            <dt>Типи металу</dt>
+            <dd>Чорна, високовуглецева, нержавіюча та оцинкована сталь</dd>
+          </div>
+        </dl>
+
+        <div class="flex w-full flex-col gap-2">
+          <h2 class="service-label">Допустимі товщини металу (мм):</h2>
+          <ul class="flex flex-wrap gap-1.5" aria-label="Доступні товщини металу в міліметрах">
+            <li class="thickness-tag">1</li>
+            <li class="thickness-tag">2</li>
+            <li class="thickness-tag">3</li>
+            <li class="thickness-tag">4</li>
+            <li class="thickness-tag">5</li>
+            <li class="thickness-tag">6</li>
+            <li class="thickness-tag">8</li>
+            <li class="thickness-tag">10</li>
+            <li class="thickness-tag">12</li>
+            <li class="thickness-tag">14</li>
+            <li class="thickness-tag">16</li>
+            <li class="thickness-tag">18</li>
+            <li class="thickness-tag">20</li>
+          </ul>
+          <p class="service-note">
+            * Пробивка та різка деталей з отворами — для металу товщиною <strong>до 16 мм</strong>.
+          </p>
+        </div>
+
+        <div class="flex w-full flex-col gap-3 pt-1 sm:flex-row">
+          <a href="./plasma_calculator.html" class="btn-primary w-full sm:w-auto">
+            <i data-lucide="calculator" aria-hidden="true"></i>
+            <span>Прорахувати ціну</span>
+          </a>
+          <a href="tel:+380957913367" class="btn-dark w-full sm:w-auto">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span>Зателефонувати</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="service-media order-1 aspect-[4/3] sm:aspect-[16/9] lg:order-2 lg:aspect-auto">
+        <img src="assets/images/services/plazmova-rizka.webp" alt="Верстат плазмової різки металу з ЧПК ТОВ ВСГ Велдінг" class="h-full w-full object-cover" loading="lazy">
+      </figure>
+    </section>
+  </main>
 
   <footer class="maxwidth1240 ">
     <div class="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr] gap-8">

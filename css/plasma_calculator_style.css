@@ -1,0 +1,298 @@
+.calc-section-title {
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.calc-section-subtitle,
+.calc-hint {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.calc-copy-status:empty {
+  display: none;
+}
+
+.calc-action-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.calc-action-btn.btn-dark:disabled:hover {
+  transform: none;
+  border-color: var(--color-border-dark);
+  background-color: var(--cta-bg);
+  box-shadow: none;
+}
+
+.calc-action-btn.btn-primary:disabled:hover {
+  transform: none;
+  border-color: transparent;
+  background-color: var(--color-accent);
+  box-shadow: none;
+}
+
+.calc-card {
+  background-color: var(--background-color2);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+.calc-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.calc-add-btn {
+  height: 48px;
+  border: 1px dashed var(--color-border);
+  border-radius: 14px;
+  background-color: var(--background-color1);
+  color: var(--color-text-main);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.calc-add-btn:hover {
+  border-color: var(--color-accent);
+  background-color: var(--background-color1);
+  color: var(--color-text-main);
+}
+
+.calc-add-btn [data-lucide],
+.calc-add-btn .lucide {
+  color: var(--color-accent);
+}
+
+/* Рядок-смужка вводу */
+.calc-row {
+  background-color: var(--background-color1);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+/* Однакова висота всіх контролів (42px) */
+.calc-dropzone,
+.calc-control,
+.calc-remove-btn {
+  height: 42px;
+  background-color: var(--background-color2);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--color-text-main);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.calc-dropzone {
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.calc-dropzone:hover,
+.calc-dropzone.is-dragover,
+.calc-control:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.calc-dropzone.has-file {
+  border-style: solid;
+}
+
+.calc-dropzone svg,
+.calc-remove-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.calc-file-name {
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.calc-control {
+  padding-inline: 10px;
+  font-weight: 600;
+}
+
+.calc-remove-btn {
+  width: 42px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.calc-remove-btn:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* Права картка результату */
+.calc-result-head {
+  border-bottom: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.calc-result-badge {
+  display: inline-flex;
+  padding: 4px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background-color: var(--background-color1);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.calc-result-table {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background-color: var(--background-color1);
+}
+
+.calc-result-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.calc-result-meta {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.calc-result-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.calc-result-total {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.calc-empty {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+}
+
+.calc-total-box {
+  background-color: var(--background-color1);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.calc-total-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.calc-total-meta {
+  font-size: 11.5px;
+  color: var(--color-text-secondary);
+}
+
+.calc-total-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.calc-tariff-table {
+  width: 100%;
+  table-layout: fixed;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--background-color1);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.calc-tariff-table th,
+.calc-tariff-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.calc-tariff-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.calc-tariff-table thead th {
+  padding: 13px 16px;
+  background-color: var(--background-color2);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.calc-tariff-table thead th:first-child {
+  border-top-left-radius: 13px;
+}
+
+.calc-tariff-table thead th:last-child {
+  border-top-right-radius: 13px;
+}
+
+.calc-tariff-table tbody th {
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+.calc-tariff-table th:first-child {
+  width: 32%;
+}
+
+.calc-tariff-table td {
+  font-weight: 600;
+}
+
+.calc-tariff-table tbody tr.is-selected > * {
+  background-color: color-mix(in srgb, var(--color-accent) 9%, var(--background-color1));
+}
+
+.calc-tariff-table tbody tr.is-selected > :first-child {
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .calc-tariff-table {
+    font-size: 11px;
+  }
+
+  .calc-tariff-table th,
+  .calc-tariff-table td {
+    padding: 11px 10px;
+  }
+
+  .calc-tariff-table thead th {
+    padding: 11px 10px;
+    font-size: 9px;
+    letter-spacing: 0;
+    line-height: 1.3;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .calc-tariff-table tbody th {
+    white-space: normal;
+  }
+}
