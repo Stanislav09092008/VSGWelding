@@ -18,14 +18,52 @@ function createItem(thickness = 4, qty = 1) {
 }
 
 function getTariffRates(thickness) {
+  const exactRates = {
+    1: { pricePerMeter: 36, pricePerPierce: 1.5 },
+    2: { pricePerMeter: 36, pricePerPierce: 1.5 },
+    3: { pricePerMeter: 36, pricePerPierce: 1.5 },
+    4: { pricePerMeter: 36, pricePerPierce: 1.5 },
+    5: { pricePerMeter: 36, pricePerPierce: 1.5 },
+    6: { pricePerMeter: 39, pricePerPierce: 2 },
+    8: { pricePerMeter: 42, pricePerPierce: 3 },
+    10: { pricePerMeter: 59, pricePerPierce: 3 },
+    12: { pricePerMeter: 74, pricePerPierce: 4 },
+    16: { pricePerMeter: 85, pricePerPierce: 5 },
+    20: { pricePerMeter: 102, pricePerPierce: 7 },
+  };
+
+  if (exactRates[thickness]) return exactRates[thickness];
+
+  const anchorThicknesses = [1, 6, 8, 10, 12, 16, 20];
+  const lowerThickness = [...anchorThicknesses].reverse().find((value) => value < thickness);
+  const upperThickness = anchorThicknesses.find((value) => value > thickness);
+
+  if (lowerThickness === undefined || upperThickness === undefined) {
+    return exactRates[1];
+  }
+
+  const lowerRates = exactRates[lowerThickness];
+  const upperRates = exactRates[upperThickness];
+  const ratio = (thickness - lowerThickness) / (upperThickness - lowerThickness);
+
   return {
-    pricePerMeter: thickness * 10,
-    pricePerPierce: thickness,
+    pricePerMeter: roundToNearestEven(
+      lowerRates.pricePerMeter + (upperRates.pricePerMeter - lowerRates.pricePerMeter) * ratio
+    ),
+    pricePerPierce: roundToNearestEven(
+      lowerRates.pricePerPierce + (upperRates.pricePerPierce - lowerRates.pricePerPierce) * ratio
+    ),
   };
 }
 
-// 1. Твій аналізатор DXF (адаптований під браузерний DxfParser)
-function analyzeDxfForPlasma(dxfText, tolerance = 0.05) {
+function roundToNearestEven(value) {
+  const lowerEven = Math.floor(value / 2) * 2;
+  const upperEven = lowerEven + 2;
+  return value - lowerEven <= upperEven - value ? lowerEven : upperEven;
+}
+
+// 1. Оновлений аналізатор DXF для плазмової/лазерної різки (адаптований під браузерний DxfParser)
+function analyzeDxfForPlasma(dxfText, tolerance = 0.2) {
   const Parser = window.DxfParser;
   if (!Parser) throw new Error('Бібліотека DxfParser не підключена');
 
@@ -51,24 +89,33 @@ function analyzeDxfForPlasma(dxfText, tolerance = 0.05) {
       totalLength += 2 * Math.PI * ent.radius;
       pierces++;
     } else if (ent.type === 'LINE') {
+      if (!ent.vertices || ent.vertices.length < 2) continue;
       const [p1, p2] = ent.vertices;
-      totalLength += Math.hypot(p2.x - p1.x, p2.y - p1.y);
-      openSegments.push({ start: p1, end: p2 });
+      const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      if (len > 1e-6) {
+        totalLength += len;
+        openSegments.push({ start: p1, end: p2 });
+      }
     } else if (ent.type === 'ARC') {
       let angle = ent.endAngle - ent.startAngle;
-      if (angle <= 0) angle += 2 * Math.PI;
-      totalLength += ent.radius * angle;
+      if (angle < 0) angle += 2 * Math.PI;
+      if (angle > 1e-6) {
+        totalLength += ent.radius * angle;
+      }
 
-      openSegments.push({
-        start: {
-          x: ent.center.x + ent.radius * Math.cos(ent.startAngle),
-          y: ent.center.y + ent.radius * Math.sin(ent.startAngle),
-        },
-        end: {
-          x: ent.center.x + ent.radius * Math.cos(ent.endAngle),
-          y: ent.center.y + ent.radius * Math.sin(ent.endAngle),
-        },
-      });
+      // Перетворення з OCS (Object Coordinate System) у WCS для нормалі (0, 0, -1)
+      const zDir = ent.extrusionDirection && ent.extrusionDirection.z < 0 ? -1 : 1;
+
+      const pStart = {
+        x: (ent.center.x + ent.radius * Math.cos(ent.startAngle)) * zDir,
+        y: ent.center.y + ent.radius * Math.sin(ent.startAngle),
+      };
+      const pEnd = {
+        x: (ent.center.x + ent.radius * Math.cos(ent.endAngle)) * zDir,
+        y: ent.center.y + ent.radius * Math.sin(ent.endAngle),
+      };
+
+      openSegments.push({ start: pStart, end: pEnd });
     } else if (ent.type === 'LWPOLYLINE' || ent.type === 'POLYLINE') {
       const verts = ent.vertices;
       if (!verts || verts.length < 2) continue;
@@ -89,9 +136,23 @@ function analyzeDxfForPlasma(dxfText, tolerance = 0.05) {
       } else {
         openSegments.push({ start: first, end: last });
       }
+    } else if (ent.type === 'SPLINE' && ent.controlPoints && ent.controlPoints.length >= 2) {
+      // На випадок, якщо у файлі трапляться сплайни замість дуг
+      const pts = ent.fitPoints && ent.fitPoints.length >= 2 ? ent.fitPoints : ent.controlPoints;
+      for (let i = 0; i < pts.length - 1; i++) {
+        totalLength += Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+      }
+      const first = pts[0];
+      const last = pts[pts.length - 1];
+      if (ent.closed || Math.hypot(first.x - last.x, first.y - last.y) <= tolerance) {
+        pierces++;
+      } else {
+        openSegments.push({ start: first, end: last });
+      }
     }
   }
 
+  // Пошук зв'язаних контурів (BFS)
   const visited = new Array(openSegments.length).fill(false);
   const isConnected = (p1, p2) => Math.hypot(p1.x - p2.x, p1.y - p2.y) <= tolerance;
 
@@ -312,19 +373,29 @@ function renderTariffTables() {
   if (!listBody) return;
 
   const selectedThicknesses = new Set(items.map((item) => item.thickness));
-  const tariffs = ALLOWED_THICKNESSES.map((thickness) => ({
-    thickness,
-    ...getTariffRates(thickness),
-    isSelected: selectedThicknesses.has(thickness),
+  const tariffs = [
+    {
+      thicknessLabel: 'від 1 до 5 мм',
+      thicknesses: [1, 2, 3, 4, 5],
+      ...getTariffRates(1),
+    },
+    ...[6, 8, 10, 12, 14, 16, 18, 20].map((thickness) => ({
+      thicknessLabel: `${thickness} мм`,
+      thicknesses: [thickness],
+      ...getTariffRates(thickness),
+    })),
+  ].map((tariff) => ({
+    ...tariff,
+    isSelected: tariff.thicknesses.some((thickness) => selectedThicknesses.has(thickness)),
   }));
   const selectedClass = (isSelected) => (isSelected ? 'is-selected' : '');
 
-  listBody.innerHTML = tariffs.map(({ thickness, pricePerMeter, pricePerPierce, isSelected }) => {
+  listBody.innerHTML = tariffs.map(({ thicknessLabel, pricePerMeter, pricePerPierce, isSelected }) => {
     return `
       <tr class="${selectedClass(isSelected)}">
-        <th scope="row">${thickness} мм</th>
+        <th scope="row">${thicknessLabel}</th>
         <td>${pricePerMeter} ₴</td>
-        <td>${pricePerPierce} ₴</td>
+        <td>${pricePerPierce.toLocaleString('uk-UA', { maximumFractionDigits: 1 })} ₴</td>
       </tr>
     `;
   }).join('');
