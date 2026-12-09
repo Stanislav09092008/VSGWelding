@@ -76,6 +76,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body > header > .utility-track,
+body > header > .main-nav,
+body > footer,
+body > section,
+main > section {
+  padding-inline: var(--container-padding);
+}
+
+body > section,
 main > section {
   border-bottom: 1px solid var(--color-border);
 }
@@ -189,12 +198,12 @@ main > section {
   flex-shrink: 0;
 }
 
-.maxwidth1240 {
-  padding-inline: var(--container-padding);
-}
-
 @media (max-width: 768px) {
-  .maxwidth1240 {
+  body > header > .utility-track,
+  body > header > .main-nav,
+  body > footer,
+  body > section,
+  main > section {
     padding-inline: 16px;
   }
 }

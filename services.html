@@ -26,7 +26,7 @@
 <body>
 
   <header class="flex flex-col sticky top-0 z-40">
-    <div class="utility-track maxwidth1240">
+    <div class="utility-track">
       <div class="utility-group flex items-center gap-6">
         <address class="utility-track-info not-italic">
           <i data-lucide="map-pin" class="text-[var(--color-accent)]"></i> м. Ромни, Сумська обл. • вул. Глинська, 20
@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <nav class="main-nav maxwidth1240 " aria-label="Головна навігація">
+    <nav class="main-nav" aria-label="Головна навігація">
       <a href="index.html" class="header-logo flex items-center shrink-0">
         <img src="assets/icons/logo.webp" alt="Логотип ТОВ ВСГ Велдінг" class="header-logo-img">
         <span class="header-logo-title">ВСГ Велдінг</span>
@@ -173,13 +173,189 @@
   </header>
 
   <main>
-    <section id="plazmova-rizka" class="maxwidth1240 grid grid-cols-1 items-stretch gap-8 py-10 lg:grid-cols-[1.15fr_1fr] lg:gap-10" aria-labelledby="plasma-title">
-      <div class="order-2 flex flex-col items-start justify-center gap-5 lg:order-1">
+    <section id="navisna-tekhnika" class="flex flex-col items-stretch gap-8 py-10 lg:flex-row lg:gap-10"
+      aria-labelledby="attachments-title">
+      <img src="assets/images/services/navisna-tekhnika.webp" alt="Навісна техніка власного виробництва ТОВ ВСГ Велдінг"
+        class="service-media service-media--match-content aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:w-[46%] lg:aspect-auto"
+        loading="lazy">
+      <div class="flex flex-col items-start justify-center gap-5 lg:w-[54%]">
+        <header class="flex flex-col items-start gap-2.5">
+          <span class="footer-badge whitespace-normal">Власне виробництво • Серійно та під замовлення</span>
+          <h1 id="attachments-title" class="service-section-title">Виготовлення навісної техніки</h1>
+          <p class="service-section-desc">
+            Проєктуємо та виготовляємо посилене навісне обладнання для <strong>тракторів, телескопічних навантажувачів,
+              снігоприбиральних і комунальних машин</strong>.
+          </p>
+        </header>
+
+        <ul class="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2" aria-label="Категорії навісної техніки">
+          <li class="equipment-chip"><i data-lucide="tree-deciduous" aria-hidden="true"></i><span>Корчувачі</span></li>
+          <li class="equipment-chip"><i data-lucide="arrow-down-to-line"
+              aria-hidden="true"></i><span>Глибокорозпушувачі</span></li>
+          <li class="equipment-chip"><i data-lucide="trees" aria-hidden="true"></i><span>Захоплювачі гілля і
+              колод</span></li>
+          <li class="equipment-chip"><i data-lucide="box" aria-hidden="true"></i><span>Ковші</span></li>
+          <li class="equipment-chip col-span-1 sm:col-span-2"><i data-lucide="snowflake"
+              aria-hidden="true"></i><span>Лопати-відвали</span></li>
+        </ul>
+
+        <div class="grid w-full grid-cols-1 items-stretch gap-3 sm:grid-cols-2">
+          <article class="service-format-card service-format-card--accent flex flex-col justify-between gap-3">
+            <div>
+              <h2 class="service-format-title flex items-center gap-2">
+                <i data-lucide="settings-2" aria-hidden="true"></i>
+                <span>Індивідуальне виготовлення</span>
+              </h2>
+              <p class="service-format-desc">Розробимо й виготовимо агрегат під вашу техніку, габарити та тип кріплення.
+              </p>
+            </div>
+            <a href="order.html?service=navisna-tekhnika" class="btn-primary mt-auto w-full">
+              <i data-lucide="clipboard-paste" aria-hidden="true"></i>
+              <span>Подати заявку</span>
+            </a>
+          </article>
+
+          <article class="service-format-card flex flex-col justify-between gap-3">
+            <div>
+              <h2 class="service-format-title flex items-center gap-2">
+                <i data-lucide="package-check" aria-hidden="true"></i>
+                <span>Готові товари в каталозі</span>
+              </h2>
+              <p class="service-format-desc">Серійні моделі навісного обладнання в наявності на складі з актуальними
+                цінами.</p>
+            </div>
+            <a href="catalog.html" class="btn-dark mt-auto w-full">
+              <i data-lucide="shopping-bag" aria-hidden="true"></i>
+              <span>Переглянути товари</span>
+            </a>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="remont-prychepiv" class="flex flex-col items-stretch gap-8 py-10 lg:flex-row lg:gap-10"
+      aria-labelledby="trailer-repair-title">
+      <img src="assets/images/services/remont-prychepiv.webp"
+        alt="Капітальний та зварювальний ремонт причепів і напівпричепів ТОВ ВСГ Велдінг"
+        class="service-media service-media--match-content aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:w-[46%] lg:aspect-auto"
+        loading="lazy">
+
+      <div class="flex flex-col items-start justify-center gap-5 lg:w-[54%]">
+        <header class="flex flex-col items-start gap-2.5">
+          <span class="footer-badge whitespace-normal">Відновлення геометрії та кузова</span>
+          <h2 id="trailer-repair-title" class="service-section-title">Ремонт причепів та напівпричепів</h2>
+          <p class="service-section-desc">
+            Виконуємо капітальний та локальний ремонт вантажних причепів, напівпричепів і сільгосптехніки. Повертаємо
+            міцність рамі, відновлюємо борти й підлогу та захищаємо метал від корозії.
+          </p>
+        </header>
+
+        <ol class="grid w-full grid-cols-1 gap-3 md:grid-cols-3" aria-label="Етапи ремонту причепів">
+          <li class="repair-step-card">
+            <span class="repair-step-num">01</span>
+            <h3 class="repair-step-title">Заміна пошкоджених частин</h3>
+            <p class="repair-step-desc">Демонтаж деформованих елементів рами, бортів, стійок і настилу з виготовленням
+              нових деталей.</p>
+          </li>
+
+          <li class="repair-step-card">
+            <span class="repair-step-num">02</span>
+            <h3 class="repair-step-title">Зварювальні роботи</h3>
+            <p class="repair-step-desc">Підсилення силових вузлів, проварювання тріщин та відновлення геометрії
+              конструкції.</p>
+          </li>
+
+          <li class="repair-step-card">
+            <span class="repair-step-num">03</span>
+            <h3 class="repair-step-title">Ґрунтовка та перефарбування</h3>
+            <p class="repair-step-desc">Зачистка металу, антикорозійне ґрунтування та фінішне фарбування стійкою емаллю.
+            </p>
+          </li>
+        </ol>
+
+        <div class="flex w-full flex-col gap-3 pt-1 sm:flex-row">
+          <a href="order.html?service=remont-prychepiv" class="btn-primary w-full sm:w-auto">
+            <i data-lucide="clipboard-paste" aria-hidden="true"></i>
+            <span>Подати заявку</span>
+          </a>
+          <a href="tel:+380957913367" class="btn-dark w-full sm:w-auto">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span>Зателефонувати</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="vygotovlennya-ferm" class="flex flex-col items-stretch gap-8 py-10 lg:flex-row lg:gap-10"
+      aria-labelledby="trusses-title">
+      <img src="assets/images/services/vygotovlennya-ferm.webp"
+        alt="Металеві ферми та каркас ангару виробництва ТОВ ВСГ Велдінг"
+        class="service-media service-media--match-content aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:w-[46%] lg:aspect-auto"
+        loading="lazy">
+
+      <div class="flex flex-col items-start justify-center gap-5 lg:w-[54%]">
+        <header class="flex flex-col items-start gap-2.5">
+          <span class="footer-badge whitespace-normal">Металоконструкції на замовлення • За кресленнями КМ / КМД</span>
+          <h2 id="trusses-title" class="service-section-title">Виготовлення металевих ферм</h2>
+          <p class="service-section-desc">
+            Проєктуємо та виготовляємо несучі сталеві ферми, колони й каркасні металоконструкції для <strong>ангарів,
+              зерносховищ, складів, виробничих цехів і навісів</strong>. Забезпечуємо точну геометрію вузлів та
+            антикорозійний захист.
+          </p>
+        </header>
+
+        <dl class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="service-spec-item">
+            <dt>Призначення</dt>
+            <dd>Ангари, склади, навіси, цехи, СТО</dd>
+          </div>
+          <div class="service-spec-item">
+            <dt>Матеріал прокату</dt>
+            <dd>Профільна труба, кутик, швелер, двотавр</dd>
+          </div>
+          <div class="service-spec-item sm:col-span-2">
+            <dt>Комплектація та захист</dt>
+            <dd>Фланцеві та болтові з'єднання, зачистка зварних швів, ґрунтування та фарбування</dd>
+          </div>
+        </dl>
+
+        <ul class="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2" aria-label="Види конструкцій">
+          <li class="equipment-chip"><i data-lucide="warehouse" aria-hidden="true"></i><span>Кроквяні та підкроквяні
+              ферми</span></li>
+          <li class="equipment-chip"><i data-lucide="layers" aria-hidden="true"></i><span>Каркаси швидкомонтованих
+              будівель</span></li>
+          <li class="equipment-chip"><i data-lucide="shield-check" aria-hidden="true"></i><span>Опорні колони та зв'язки
+              жорсткості</span></li>
+          <li class="equipment-chip"><i data-lucide="ruler" aria-hidden="true"></i><span>Виготовлення за кресленнями або
+              ТЗ</span></li>
+        </ul>
+
+        <div class="flex w-full flex-col gap-3 pt-1 sm:flex-row">
+          <a href="order.html?service=vygotovlennya-ferm" class="btn-primary w-full sm:w-auto">
+            <i data-lucide="clipboard-paste" aria-hidden="true"></i>
+            <span>Подати заявку</span>
+          </a>
+          <a href="tel:+380957913367" class="btn-dark w-full sm:w-auto">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span>Зателефонувати</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="plazmova-rizka" class="flex flex-col items-stretch gap-8 py-10 lg:flex-row lg:gap-10"
+      aria-labelledby="plasma-title">
+      <img src="assets/images/services/plazmova-rizka.webp" alt="Верстат плазмової різки металу з ЧПК ТОВ ВСГ Велдінг"
+        class="service-media service-media--match-content aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:w-[46%] lg:aspect-auto"
+        loading="lazy">
+      <div class="flex flex-col items-start justify-center gap-5 lg:w-[54%]">
         <header class="flex flex-col items-start gap-2.5">
           <span class="footer-badge whitespace-normal">Розкрій металу на верстаті з ЧПК</span>
-          <h1 id="plasma-title" class="service-section-title">Плазмова різка металу</h1>
+          <h2 id="plasma-title" class="service-section-title">Плазмова різка металу</h2>
           <p class="service-section-desc">
-            Виконуємо точний фігурний та прямолінійний розкрій листового металу за вашими кресленнями (DXF, DWG) або ескізами. Працюємо як із власним металопрокатом, так і з матеріалом замовника.
+            Виконуємо точний фігурний та прямолінійний розкрій листового металу за вашими кресленнями (DXF, DWG) або
+            ескізами. Працюємо як із власним металопрокатом, так і з матеріалом замовника.
           </p>
         </header>
 
@@ -232,13 +408,10 @@
         </div>
       </div>
 
-      <figure class="service-media order-1 aspect-[4/3] sm:aspect-[16/9] lg:order-2 lg:aspect-auto">
-        <img src="assets/images/services/plazmova-rizka.webp" alt="Верстат плазмової різки металу з ЧПК ТОВ ВСГ Велдінг" class="h-full w-full object-cover" loading="lazy">
-      </figure>
     </section>
   </main>
 
-  <footer class="maxwidth1240 ">
+  <footer>
     <div class="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr] gap-8">
       <div class="flex flex-col items-start gap-3.5">
         <a href="index.html#" class="header-logo flex items-center" aria-label="ВСГ Велдінг — на початок сторінки">
@@ -251,7 +424,7 @@
         </p>
 
         <span class="footer-badge">Власне виробництво • Працюємо з ПДВ</span>
-        
+
         <p class="footer-meta-item">
           <i data-lucide="map-pin"></i>
           <span>м. Ромни, вул. Глинська, 20</span>
