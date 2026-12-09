@@ -1,3 +1,7 @@
+main > section {
+  scroll-margin-top: 120px;
+}
+
 main > section:nth-of-type(odd) {
   background-color: var(--background-color1);
 }
