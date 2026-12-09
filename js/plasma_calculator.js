@@ -419,7 +419,6 @@ async function copyCalculation() {
       `${index + 1}. ${item.fileName} — ${item.thickness} мм, ${item.qty} шт. (${(item.cutLengthMm / 1000).toFixed(3)} м, ${item.piercesCount} проп.) — ${formatMoney(item.totalPrice)}`
   );
   lines.push(`\nЗагальна вартість різки: ${formatMoney(calculatedItems.reduce((sum, item) => sum + item.totalPrice, 0))}`);
-  lines.push('Без урахування вартості металу.');
 
   try {
     if (!navigator.clipboard) {

@@ -10,6 +10,12 @@
   color: var(--color-text-secondary);
 }
 
+.calc-add-btn {
+  transition:
+    var(--theme-transition),
+    transform 0.2s ease;
+}
+
 .calc-copy-status:empty {
   display: none;
 }
@@ -84,7 +90,7 @@
   border-radius: 9px;
   font-size: 13px;
   color: var(--color-text-main);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: var(--theme-transition);
 }
 
 .calc-dropzone {

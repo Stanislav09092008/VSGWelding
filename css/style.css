@@ -1,4 +1,5 @@
 :root {
+  --theme-transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   --background-color1: #ffffff;
   --background-color2: #f8fafc;
   --utility_bar_background_color: #0b1120;
@@ -62,6 +63,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  transition: var(--theme-transition);
 }
 
 body {
@@ -72,11 +74,10 @@ body {
   background-color: var(--background-color1);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-[class*="text-[var(--color-text-"] {
-  transition: color 0.2s ease;
+main > section {
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* Універсальні кнопки сайту */
@@ -98,10 +99,7 @@ body {
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease,
+    var(--theme-transition),
     transform 0.2s ease;
 }
 

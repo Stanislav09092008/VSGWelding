@@ -1,7 +1,3 @@
-footer {
-  border-top: 1px solid var(--color-border);
-}
-
 .footer-badge {
   display: inline-flex;
   align-items: center;
@@ -14,7 +10,6 @@ footer {
   border: 1px solid rgba(16, 185, 129, 0.3);
   padding: 4px 10px;
   border-radius: 9999px;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .footer-badge::before {
@@ -24,7 +19,6 @@ footer {
   border-radius: 50%;
   background-color: #10b981;
   flex-shrink: 0;
-  transition: background-color 0.2s ease;
 }
 
 [data-theme="dark"] .footer-badge {
@@ -44,7 +38,6 @@ footer {
   font-size: 13px;
   font-weight: 500;
   color: var(--color-text-secondary);
-  transition: color 0.2s ease;
 }
 
 .footer-meta-item [data-lucide],
@@ -61,7 +54,6 @@ footer {
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: var(--color-text-main);
-  transition: color 0.2s ease;
 }
 
 .footer-page-button {
@@ -72,7 +64,7 @@ footer {
   font-weight: 500;
   color: var(--color-text-secondary);
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: var(--theme-transition), transform 0.2s ease;
 }
 
 .footer-page-button:hover {
@@ -92,7 +84,6 @@ footer {
   width: fit-content;
   text-decoration: none;
   color: var(--color-text-main);
-  transition: color 0.2s ease;
 }
 
 .footer-contact-icon {
@@ -106,7 +97,6 @@ footer {
   border: 1px solid var(--color-border);
   color: var(--color-text-secondary);
   flex-shrink: 0;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .footer-contact-icon [data-lucide],
@@ -129,14 +119,12 @@ footer {
   font-size: 11px;
   font-weight: 500;
   color: var(--color-text-secondary);
-  transition: color 0.2s ease;
 }
 
 .footer-contact-value {
   font-size: 14px;
   font-weight: 600;
   color: var(--color-text-main);
-  transition: color 0.2s ease;
 }
 
 .footer-contact-field:hover .footer-contact-icon {
@@ -151,7 +139,6 @@ footer {
 .footer-copyright {
   font-size: 13px;
   color: var(--color-text-secondary);
-  transition: color 0.2s ease;
 }
 
 .footer-privacy-link {
@@ -159,13 +146,8 @@ footer {
   font-weight: 500;
   color: var(--color-text-secondary);
   text-decoration: none;
-  transition: color 0.2s ease;
 }
 
 .footer-privacy-link:hover {
   color: var(--color-accent);
-}
-
-footer [class~="border-t"] {
-  transition: border-color 0.2s ease;
 }

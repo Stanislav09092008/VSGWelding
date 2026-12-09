@@ -12,7 +12,6 @@
   font-size: 12px;
   line-height: 16px;
   overflow: hidden;
-  transition: background-color 0.2s ease;
 }
 
 /* Стилі адаптивності верхньої смуги */
@@ -81,7 +80,6 @@
   height: 80px;
   background-color: var(--background-color1);
   border-bottom: 1px solid var(--color-border);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 /* Стилі логотипа у хедері */
@@ -97,7 +95,7 @@
   object-fit: contain;
   flex-shrink: 0;
   filter: drop-shadow(0 3px 6px rgba(11, 19, 32, 0.28));
-  transition: transform 0.25s ease, filter 0.2s ease;
+  transition: var(--theme-transition), transform 0.25s ease, filter 0.2s ease;
 }
 
 .header-logo:hover .header-logo-img {
@@ -115,7 +113,6 @@
   line-height: 1.2;
   white-space: nowrap;
   color: var(--color-text-main);
-  transition: color 0.2s ease;
 }
 
 .header-logo:hover .header-logo-title {
@@ -136,8 +133,6 @@
   color: var(--color-text-secondary);
   /* Прибирає стандартне браузерне підкреслення тегу <a> */
   text-decoration: none;
-  /* Забезпечує плавну зміну кольору тексту при наведенні курсора */
-  transition: color 0.2s ease;
 }
 
 .header-page-link:hover {
@@ -193,7 +188,6 @@
   text-decoration: none;
   cursor: pointer;
   flex-shrink: 0;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .header-icon-button:hover {
@@ -253,7 +247,10 @@
 .mobile-menu-trigger .menu-icon-open,
 .mobile-menu-trigger .menu-icon-close {
   position: absolute;
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    var(--theme-transition),
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mobile-menu-trigger .menu-icon-open {
@@ -283,7 +280,7 @@
 
 /* Затримка приховування вмісту <details> при закритті */
 .mobile-menu-details::details-content {
-  transition: content-visibility 0.30s allow-discrete;
+  transition: var(--theme-transition), content-visibility 0.30s allow-discrete;
 }
 
 /* Анімація появи та зникнення випадаючої картки */
@@ -293,10 +290,9 @@
   transform: translateY(-8px) scale(0.96);
   pointer-events: none;
   transition:
+    var(--theme-transition),
     opacity 0.5s ease,
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mobile-menu-details[open] .mobile-menu-dropdown {
@@ -329,7 +325,6 @@
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .mobile-menu-action-btn:hover {
@@ -344,8 +339,4 @@
   height: 20px;
   stroke-width: 2;
   flex-shrink: 0;
-}
-
-.mobile-menu-dropdown hr {
-  transition: border-color 0.2s ease;
 }
